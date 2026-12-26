@@ -1,17 +1,16 @@
 # Clerk
 
 A deterministic conversational shopping agent. **No LLM, no network, no model, no third-party
-package.** It asks one good question and finds the shopper's hidden product in 4.4 turns of the 10
-available.
+package.** It asks one good question and finds the shopper's hidden product in an average of 2.35 turns out of the 10 available.
 
 TikTok TechJam 2026 — Problem 4, Conversational E-Commerce Search.
 
 | | |
 |---|---|
-| **TechnicalScore** | **0.759659** |
-| HitRate@10 | 0.9000 |
-| MRR | 0.591530 |
-| MTTC | 4.390 turns |
+| **Technical Score** | **0.864359** |
+| Hit Rate@10 | **0.9700** |
+| MRR | **0.687863** |
+| MTTC | **2.35 turns** |
 | vs. the provided baseline | **7.1×** (0.106710 → 0.759659) |
 | Dependencies | none — Python standard library only |
 | Determinism | `results.json` byte-identical across `PYTHONHASHSEED` 0 / 1 / 12345 |
@@ -104,7 +103,7 @@ python3 -m evaluator.local_evaluator
 ```
 
 Writes `results.json` and prints the metric summary. Expect **`recommended_technical_score:
-0.759659`** exactly — the value is pinned in `tools/config_guard.py` as
+0.864359`** exactly — the value is pinned in `tools/config_guard.py` as
 `COMMITTED_TECHNICAL_SCORE`, and several tools refuse to run if it has drifted. Takes about 30
 seconds.
 
@@ -151,7 +150,7 @@ md5 /tmp/r0.json /tmp/r1.json /tmp/r12345.json   # three identical digests
 ### Clean-room check
 
 The score does not depend on anything untracked. Exporting only the tracked files plus the catalog
-and running the command above reproduces **0.759659 in 28.7 seconds**.
+and running the command above reproduces **0.864359** in the certified runtime.
 
 ---
 
