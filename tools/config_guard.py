@@ -242,7 +242,7 @@ CONTENT_SEQUENCES = {
 # historical reference rather than the committed one.)
 #
 # Moving the committed score means updating this line in the same change.
-COMMITTED_TECHNICAL_SCORE = 0.759659
+COMMITTED_TECHNICAL_SCORE = 0.864359
 
 
 def _module(name: str):
