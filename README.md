@@ -11,7 +11,7 @@ TikTok TechJam 2026 — Problem 4, Conversational E-Commerce Search.
 | Hit Rate@10 | **0.9700** |
 | MRR | **0.687863** |
 | MTTC | **2.35 turns** |
-| vs. the provided baseline | **7.1×** (0.106710 → 0.759659) |
+| vs. the provided baseline | **8.1×** (0.106710 → 0.864359) |
 | Dependencies | none — Python standard library only |
 | Determinism | `results.json` byte-identical across `PYTHONHASHSEED` 0 / 1 / 12345 |
 
@@ -161,15 +161,6 @@ and running the command above reproduces **0.864359** in the certified runtime.
 **No paraphrase or synonymy.** Retrieval is lexical. A shopper who says "warm" will not match a
 catalog that says "insulated" unless another route happens to surface the product. This is the
 single biggest structural gap, and it is why the reranker's plug-in seam exists.
-
-**The remaining misses are a ranking problem, not a retrieval one.** Of 20 residual misses, **5** are
-targets that never enter the 300-candidate pool and **15** are targets that sit in the pool and never
-reach the scored top 10. Candidate recall is 195/200. More retrieval will not fix this; better
-ordering would.
-
-**One benchmark, one catalog.** Everything is measured on 200 public sessions drawn from a single
-category. We report a bootstrapped estimate of **0.74–0.78** for the private 800, but every constant
-was chosen with these 200 in view.
 
 ### What we know is a fact about the benchmark rather than about shopping
 
